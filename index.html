@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Luke Mei’s CIS 4120 case study on redesigning discovery, connection, and shared planning in Moment.">
+  <meta name="theme-color" content="#f7f6fa">
+  <title>Moment · Luke Mei’s UX Case Study</title>
+  <link rel="icon" href="media/moment-mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="case-study.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="signature" href="#overview" aria-label="Luke Mei, case study overview">
+        <img src="media/moment-mark.png" alt="" width="32" height="32">
+        <span>Luke Mei</span>
+      </a>
+      <nav aria-label="Case study sections">
+        <a href="#overview">Overview</a>
+        <a href="#process">Process</a>
+        <a href="#interactions">Interactions</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" id="overview" aria-labelledby="case-title">
+      <div class="hero-heading">
+        <div>
+          <p class="eyebrow"><span class="project-name">Moment</span> <span aria-hidden="true">/</span> CIS 4120 Case Study</p>
+          <h1 id="case-title">Making friends <em>through moments</em></h1>
+        </div>
+        <div class="hero-summary">
+          <p>In Moment, a photo of an everyday activity becomes a way to find a shared interest, reach out, or suggest a plan.</p>
+          <p>I designed and implemented Moment’s constellation redesign and refined the interactions around it.</p>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <a href="media/hero-constellation.webp" class="zoomable hero-image" aria-label="View the Explore constellation screenshot at full size">
+          <img src="media/hero-constellation.webp" width="1900" height="951" fetchpriority="high" alt="Moment’s navy Explore canvas with branching photo nodes around Maya and a floating Your moments sidebar">
+          <span class="image-action" aria-hidden="true">View full size</span>
+        </a>
+        <figcaption>Explore during the redesign. The personal moments sidebar stays available while Maya navigates the graph.</figcaption>
+      </figure>
+      <dl class="project-meta">
+        <div><dt>My role</dt><dd>Interaction design, prototyping, and frontend implementation</dd></div>
+        <div><dt>My scope</dt><dd>Interest discovery, constellation layouts, connection feedback, and shared spaces</dd></div>
+        <div><dt>Project team</dt><dd>Luke Mei, Kevin Jiang, and Jonathan Cheng</dd></div>
+        <div><dt>Course</dt><dd>Human–Computer Interaction<br>Fall 2026</dd></div>
+      </dl>
+    </section>
+
+    <section class="section-rule" id="process" aria-labelledby="process-title">
+      <div class="shell section-content">
+        <div class="section-heading">
+          <p class="eyebrow">Problem &amp; process</p>
+          <h2 id="process-title">Finding someone is only the first step</h2>
+        </div>
+        <div class="problem-grid">
+          <div class="prose">
+            <p>We designed for young adults settling into a new school, city, or job who want company for activities they already enjoy. Our team’s six interviews surfaced two problems that shaped the project. Several people described messaging strangers as awkward even with an interest in common. One told us they saved places they rarely visited.</p>
+            <p>In early sketches, I explored making an everyday experience the object people could discover, respond to, and eventually build a plan around. A later round of team usability testing identified Explore as the area that confused people most. My implementation work focused on making its relationships and available actions clearer.</p>
+          </div>
+          <aside class="research-note" aria-label="External survey context">
+            <strong>47<span>%</span></strong>
+            <p>of surveyed U.S. adults ages 18–35 wanted more friends to do activities with.</p>
+            <a href="https://bumble.com/newsroom/en_US/bumble-launches-new-bff-app-as-people-enter-the-great-frienaissance">Censuswide survey for Bumble, 2025</a>
+          </aside>
+        </div>
+
+        <dl class="barriers">
+          <div><dt>Discovery</dt><dd>Where can I find people who share my interests?</dd></div>
+          <div><dt>Initiation</dt><dd>What gives me a reason to say hello?</dd></div>
+          <div><dt>Coordination</dt><dd>How do we turn this idea into a time and place?</dd></div>
+        </dl>
+
+        <div class="process-layout">
+          <div class="process-copy prose">
+            <p class="eyebrow">Early exploration</p>
+            <h3>Make the photo something people can act on</h3>
+            <p>My sketches explored how a photo post could move from a browsing surface into a connection request and then a shared space. In the prototype, I kept the familiar Feed available for direct browsing and developed the Map around a different question. Which interests and experiences are related, and where should I look next?</p>
+            <p>The team built the original app and its posting, request, chat, and planning flows together. On my <code>luke-edits</code> branch I reworked Explore, refined posting and interest selection, and updated how moments are laid out in private shared spaces.</p>
+          </div>
+          <div class="sketches" aria-label="Luke’s early design sketches">
+            <figure>
+              <a href="media/sketch-flow.webp" class="zoomable" aria-label="View the first early sketch at full size"><img src="media/sketch-flow.webp" width="1125" height="1500" loading="lazy" alt="Luke’s handwritten design sketch of the posting, browsing, and connecting flow"></a>
+              <figcaption>Early interaction flow</figcaption>
+            </figure>
+            <figure>
+              <a href="media/sketch-interface.webp" class="zoomable" aria-label="View the second early sketch at full size"><img src="media/sketch-interface.webp" width="1125" height="1500" loading="lazy" alt="Luke’s handwritten sketches exploring screen structure and shared spaces"></a>
+              <figcaption>Early screen structure</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="comparison" aria-labelledby="comparison-title">
+          <h3 id="comparison-title">Give the map room to work</h3>
+          <p class="section-intro">The compact layout and bottom tray made the same canvas carry browsing and connection controls. I gave the graph more space for branches and moved personal moments to a dedicated sidebar with match counts.</p>
+          <div class="compare-grid">
+            <figure>
+              <p class="view-label">Before <span>Bottom tray</span></p>
+              <a href="media/before-constellation.webp" class="zoomable" aria-label="View the earlier constellation at full size"><img src="media/before-constellation.webp" width="1900" height="966" loading="lazy" alt="Earlier Explore canvas with a compact group of café photos and personal moments in a tray beneath it"></a>
+              <figcaption>Earlier iteration. A small cluster shares vertical space with the tray of personal moments.</figcaption>
+            </figure>
+            <figure>
+              <p class="view-label">After <span>Branching canvas and sidebar</span></p>
+              <a href="media/after-constellation.webp" class="zoomable" aria-label="View the redesigned constellation at full size"><img src="media/after-constellation.webp" width="1440" height="810" loading="lazy" alt="Redesigned Moments graph with branching photo relationships and matching moment counts in a sidebar"></a>
+              <figcaption>Redesigned Explore. Branching relationships and compatible personal moments are visible in one workspace.</figcaption>
+            </figure>
+          </div>
+          <p class="evidence-note">Development captures with different filters. The comparison shows layout and controls.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-rule interactions" id="interactions" aria-labelledby="interactions-title">
+      <div class="shell section-content">
+        <div class="section-heading">
+          <p class="eyebrow">Interaction design</p>
+          <h2 id="interactions-title">From an overlap to a shared plan</h2>
+          <p class="section-intro">These walkthroughs use demo accounts in the Moment prototype. Play any clip to watch it loop.</p>
+        </div>
+
+        <article class="case-row" id="interest-overlaps" aria-labelledby="overlap-title">
+          <div class="case-copy">
+            <p class="eyebrow">Discovery</p>
+            <h3 id="overlap-title">Show overlap before asking for a search</h3>
+            <p>I replaced the fixed interest ring with positions based on shared posts. The counts on the edges make an overlap visible and clickable. The existing interest-combining gesture can now preview matches for up to three interests.</p>
+            <p class="decision">The preview distinguishes matching moments from the people behind them. It uses the interests together, including relevant subtopics, so adding an interest narrows the result.</p>
+          </div>
+          <figure class="video-frame">
+            <video class="demo" width="1440" height="810" controls loop muted playsinline preload="none" poster="media/interest-overlap.webp" aria-label="Interest intersection demo" aria-describedby="overlap-caption">
+              <source src="media/interest-overlap.mp4" type="video/mp4">
+            </video>
+            <figcaption id="overlap-caption">Maya opens the numbered Books and Music overlap and follows its one result to Ben’s open-mic moment.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-row" id="constellation-exploration" aria-labelledby="exploration-title">
+          <div class="case-copy">
+            <p class="eyebrow">Spatial exploration</p>
+            <h3 id="exploration-title">Explain what each relationship means</h3>
+            <p>I replaced capped layouts and reveal controls with stable branches that people can pan and zoom. Hover and selection bring forward the relevant edges and neighbors. I kept the photos in place as the emphasis changes.</p>
+            <p class="decision">Moments links shared interests. People surfaces social paths through visible accepted connections. The placement helps organize exploration. Approximate neighborhood proximity is one layout input, so screen distance should never be read as mileage.</p>
+          </div>
+          <figure class="video-frame">
+            <video class="demo" width="1440" height="810" controls loop muted playsinline preload="none" poster="media/constellation-exploration.webp" aria-label="Moments and People constellation demo" aria-describedby="exploration-caption">
+              <source src="media/constellation-exploration.mp4" type="video/mp4">
+            </video>
+            <figcaption id="exploration-caption">Hovering a bookstore photo highlights related moments. In People, selecting Zoe reveals a two-step connection through Nia.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-row" id="connect" aria-labelledby="connect-title">
+          <div class="case-copy">
+            <p class="eyebrow">Initiation</p>
+            <h3 id="connect-title">Give the first hello some context</h3>
+            <p>I moved personal moments into a sidebar and kept the photo circular as it detaches from its card. Compatible targets light up during the drag, and the request preview shows which interest makes the two moments a match.</p>
+            <p class="decision">A valid drop opens the request for review. An incompatible drop cancels safely. The selection and list paths use the same compatibility rules and give people another way to start a request.</p>
+          </div>
+          <figure class="video-frame">
+            <video class="demo" width="1440" height="810" controls loop muted playsinline preload="none" poster="media/pair-moments.webp" aria-label="Drag-to-connect demo" aria-describedby="connect-caption">
+              <source src="media/pair-moments.mp4" type="video/mp4">
+            </video>
+            <figcaption id="connect-caption">Maya drags her reading photo onto Ben’s open-mic photo. The preview shows Books as their shared interest and leaves the request ready to send.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case-row" id="planning" aria-labelledby="planning-title">
+          <div class="case-copy">
+            <p class="eyebrow">Coordination</p>
+            <h3 id="planning-title">Keep shared moments available for planning</h3>
+            <p>I refined the shared constellation so related photos stay findable beside chat and the plan. The layout gives intentional links more emphasis, keeps manual placements, and uses the interests in shared moments to help surface relevant suggestions.</p>
+            <p class="decision">The team’s existing plan tray turns a shared photo into a stop. Keeping the photo visible makes the original idea available when someone is ready to propose a place and time.</p>
+          </div>
+          <figure class="video-frame">
+            <video class="demo" width="1440" height="810" controls loop muted playsinline preload="none" poster="media/shared-plan.webp" aria-label="Shared space and planning demo" aria-describedby="planning-caption">
+              <source src="media/shared-plan.mp4" type="video/mp4">
+            </video>
+            <figcaption id="planning-caption">In their private shared space, Maya turns Ben’s open-mic photo into a plan stop. She proposes a time and Ben confirms.</figcaption>
+          </figure>
+        </article>
+
+        <div class="detail-gallery" aria-label="Detail views of connection and planning">
+          <figure>
+            <a class="zoomable" href="media/pair-confirmation.webp" aria-label="View the connection preview at full size"><img src="media/pair-confirmation.webp" width="1440" height="810" loading="lazy" alt="Request preview showing Maya’s and Ben’s photos, their shared Books interest, and the Send connection action"></a>
+            <figcaption>The pair preview keeps both photos and the shared interest visible before sending.</figcaption>
+          </figure>
+          <figure>
+            <a class="zoomable" href="media/plan-confirmed.webp" aria-label="View the confirmed plan at full size"><img src="media/plan-confirmed.webp" width="1440" height="810" loading="lazy" alt="Confirmed open-mic plan in the private shared constellation, with its stop, time, and participant responses"></a>
+            <figcaption>The plan card keeps the agreed stop and time alongside the moments that inspired it.</figcaption>
+          </figure>
+        </div>
+
+        <details class="implementation">
+          <summary>Implementation notes and repository evidence</summary>
+          <div class="implementation-body">
+            <p>I used React, TypeScript, and the app’s existing React Flow canvas. My branch also replaced the sample-photo grid with upload and drop controls, retained the live preview, and introduced compact interest chips and a searchable category accordion.</p>
+            <ul>
+              <li><a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/src/features/explore/interestLayout.ts">Interest layout</a> and <a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/src/features/explore/discoveryLayout.ts">discovery layout</a> cover overlap-driven placement, branching, and collision avoidance.</li>
+              <li><a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/src/features/explore/MomentTray.tsx">Moment tray</a> and <a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/src/features/explore/useMapMatches.ts">compatibility rules in Explore</a> cover matches, drag feedback, and selection.</li>
+              <li><a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/src/features/space/sharedLayout.ts">Shared space layout</a> and <a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/e2e/narrative.spec.ts">the team’s end-to-end narrative test</a> show the layout and its connection-to-plan context.</li>
+            </ul>
+            <p>The documented implementation spans five commits on <code>luke-edits</code>, from the team baseline <code>02e47a4</code> to <code>7b1ef10</code>. <a href="https://github.com/kevjg3/FriendshipForming/compare/02e47a4...7b1ef10">View the branch comparison</a>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-rule" id="reflection" aria-labelledby="reflection-title">
+      <div class="shell section-content reflection-content">
+        <div class="section-heading">
+          <p class="eyebrow">HCI principles &amp; reflection</p>
+          <h2 id="reflection-title">A visible relationship should help someone decide</h2>
+        </div>
+        <dl class="principles">
+          <div><dt>Signifiers and discoverability</dt><dd>Numbered edges show where interests overlap. Match counts and a drag handle make the possible next action easier to spot in the sidebar.</dd></div>
+          <div><dt>Feedback and constraints</dt><dd>The photograph stays recognizable during a drag. Compatible targets respond, and the preview lets users check the pair before a request goes out.</dd></div>
+          <div><dt>Recognition over recall</dt><dd>Both photos and the shared interest remain visible in the request. In the shared space, people can return to the photo when they want to plan around it.</dd></div>
+          <div><dt>Visibility of system status</dt><dd>I retained the app’s solid gold accepted links and dashed pending links, with quieter interest relationships and a stronger highlight when inspecting a path.</dd></div>
+        </dl>
+
+        <div class="reflection-panel">
+          <div>
+            <h3>What I learned</h3>
+            <p>I started by making the graph larger and richer. As more photos and edges appeared, the challenge shifted to deciding when to reveal detail. The layout began to make sense when each visible relationship answered a question, such as which interests overlap or which photo I can use to respond.</p>
+            <p>In the team presentation, I framed the problem, compared existing approaches, and tied the demo back to discovery, initiation, and coordination. That helped me explain the interaction in terms of the decisions it supports.</p>
+          </div>
+          <div>
+            <h3>What I would test next</h3>
+            <p>Give first-time users the same discovery task in Map and Feed. Observe how they find a relevant post and how accurately they interpret the edges. I would also test pairing with touch and keyboard and watch two participants propose and confirm a plan, including after one changes it.</p>
+            <p>These captures document the implemented interaction. A study with unfamiliar users would be needed to assess usability at larger scale or any effect on real-world meetups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="footer-title">Moment <span>·</span> Luke Mei</p>
+        <p>Individual CIS 4120 submission for a project by Kevin Jiang, Jonathan Cheng, and Luke Mei. Prototype media uses demo data. AI assistance supported implementation and case-study preparation.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/kevjg3/FriendshipForming/blob/7b1ef10/README.md#design-process">Team research and process</a>
+        <a href="#overview">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="image-dialog" aria-label="Full-size case study image">
+    <div class="dialog-inner">
+      <button class="close-image" type="button">Close image</button>
+      <img alt="Expanded case study image">
+      <p class="dialog-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
